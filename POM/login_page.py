@@ -1,6 +1,8 @@
 import time
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from utilities.generic_utilities import Wrapper
+
 
 class LoginPage:
 
@@ -12,23 +14,16 @@ class LoginPage:
     def __init__(self, driver):
         self.driver = driver
         self.wait_ = WebDriverWait(driver, 10)
+        self.wrap = Wrapper(driver)
 
     def login(self, email, pwd):
-        self.driver.find_element(*self.email_id).send_keys(email)
-        self.driver.find_element(*self.password).send_keys(pwd)
-        self.driver.find_element(*self.login_btn).click()
+        self.wrap.enter_data(self.email_id, email)
+        self.wrap.enter_data(self.password, pwd)
+        self.wrap.click_ele(self.login_btn)
         time.sleep(2)
 
     def verify_unsuccessfull_login(self):
-        self.wait_.until(EC.visibility_of_element_located(self.error_msg))
-
-
-
-
-
-
-
-
+        self.wrap.visibility(self.error_msg)
 
 
 

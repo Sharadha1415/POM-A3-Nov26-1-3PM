@@ -14,7 +14,6 @@ driver.get('https://demowebshop.tricentis.com/')
 time.sleep(2)
 
 driver.find_element('xpath', '//a[text()="Log in"]').click()
-time.sleep(2)
 driver.find_element('xpath', '//input[@id="Email"]').send_keys('abc123@gmail.com')
 driver.find_element('xpath', '//input[@id="Password"]').send_keys('1234567890')
 driver.find_element('css selector', 'input[value="Log in"]').click()

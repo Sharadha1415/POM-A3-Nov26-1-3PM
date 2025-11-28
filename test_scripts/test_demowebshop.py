@@ -14,6 +14,11 @@ def test_unsuccesfull_login(setup):
     login_.verify_unsuccessfull_login()
 
 
+def test_simple_comp(setup):
+    home = HomePage(setup)
+    login_ = LoginPage(setup)
+    home.click_on_login()
+    login_.login('steve.jobs123@gmail.com', 'stevejobs')
 
 
 
