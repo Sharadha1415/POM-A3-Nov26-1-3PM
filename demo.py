@@ -68,8 +68,8 @@ select_viewas.select_by_visible_text('List')
 time.sleep(2)
 
 
-_comp = driver.find_element('xpath', '//a[text()="Build your own computer"]')
-ac.scroll_to_element(_comp).perform()
+own_comp = driver.find_element('xpath', '//a[text()="Build your own computer"]')
+ac.scroll_to_element(own_comp).perform()
 time.sleep(2)
 
 driver.find_element('xpath', '//a[text()="Simple Computer"]/../..//input[@value="Add to cart"]').click()
@@ -98,22 +98,6 @@ time.sleep(2)
 
 driver.find_element('xpath', '//button[contains(text(), "Checkout")]').click()
 time.sleep(2)
-
-
-driver.find_element('id', 'BillingNewAddress_Company').send_keys('tesla')
-
-country_ = driver.find_element('xpath', '//select[@id="BillingNewAddress_CountryId"]')
-country_select = Select(country_)
-country_select.select_by_visible_text("India")
-
-driver.find_element('id', 'BillingNewAddress_City').send_keys('Bengaluru')
-driver.find_element('id', 'BillingNewAddress_Address1').send_keys('Marathalli')
-driver.find_element('id', 'BillingNewAddress_Address2').send_keys('Whitefield')
-driver.find_element('id', 'BillingNewAddress_ZipPostalCode').send_keys('560003')
-driver.find_element('id', 'BillingNewAddress_PhoneNumber').send_keys('9080704050')
-driver.find_element('id', 'BillingNewAddress_FaxNumber').send_keys('212-693-2377')
-driver.find_element('xpath', '(//input[@title="Continue"])[1]').click()
-
 
 
 

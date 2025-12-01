@@ -10,6 +10,7 @@ class LoginPage:
     password = 'xpath', '//input[@id="Password"]'
     login_btn = 'css selector', 'input[value="Log in"]'
     error_msg = 'xpath', '//span[contains(text(), "Login was unsuccessful")]'
+    logout = 'xpath', '//a[text()="Log out"]'
 
     def __init__(self, driver):
         self.driver = driver
@@ -24,6 +25,11 @@ class LoginPage:
 
     def verify_unsuccessfull_login(self):
         self.wrap.visibility(self.error_msg)
+
+    def verify_successfull_login(self):
+        self.wrap.visibility(self.logout)
+
+
 
 
 
